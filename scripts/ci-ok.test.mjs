@@ -189,9 +189,9 @@ test('no other workflow runs jobs that ci-ok cannot see', () => {
 });
 
 // DAN-880: secret scan and dependency review are the reusable workflows of
-// ductura/.github, called at one full SHA; ci-ok needs both.
-const shared = (name) => new RegExp(`^ductura/\\.github/\\.github/workflows/${name}\\.yml@([0-9a-f]{40})$`);
-test('secret-scan and dependency-review call ductura/.github at one SHA', () => {
+// ductura/zajednicke-provjere, called at one full SHA; ci-ok needs both.
+const shared = (name) => new RegExp(`^ductura/zajednicke-provjere/\\.github/workflows/${name}\\.yml@([0-9a-f]{40})$`);
+test('secret-scan and dependency-review call ductura/zajednicke-provjere at one SHA', () => {
   const jobs = jobsOf(workflow);
   const scan = shared('secret-scan').exec(jobs['secret-scan']?.uses ?? '');
   const review = shared('dependency-review').exec(jobs['dependency-review']?.uses ?? '');
@@ -202,7 +202,7 @@ test('secret-scan and dependency-review call ductura/.github at one SHA', () => 
   for (const j of ['secret-scan', 'dependency-review']) assert.ok(needsOf(ciOk).includes(j), j);
 });
 
-// Same pattern as PINNED in ductura/.github scripts/pin-check.mjs; local paths
+// Same pattern as PINNED in ductura/zajednicke-provjere scripts/pin-check.mjs; local paths
 // and docker:// are refused, since this repository uses neither.
 const PINNED = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.\/-]+@[0-9a-f]{40}$/;
 const usesOf = (wf) => Object.values(jobsOf(wf)).flatMap((job) => [
@@ -214,7 +214,7 @@ const unpinned = (wf) => usesOf(wf).filter((u) => typeof u !== 'string' || !PINN
 const sha = 'a'.repeat(40);
 const refs = [
   [`actions/checkout@${sha}`, true],
-  [`ductura/.github/.github/workflows/x.yml@${sha}`, true],
+  [`ductura/zajednicke-provjere/.github/workflows/x.yml@${sha}`, true],
   ['actions/checkout@v4', false],
   ['actions/checkout@main', false],
   [`actions/checkout@${sha.slice(1)}`, false],

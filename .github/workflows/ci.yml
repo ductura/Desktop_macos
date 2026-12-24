@@ -44,19 +44,19 @@ jobs:
       - name: Generated Swift matches the locked OpenAPI
         run: node scripts/contracts.mjs --check
 
-  # Shared scans from ductura/.github, called by full SHA (DAN-880).
+  # Shared scans from ductura/zajednicke-provjere, called by full SHA (DAN-880).
   secret-scan:
-    uses: ductura/.github/.github/workflows/secret-scan.yml@6f392fc2c87b1473266378d94895f1273087297c # main after .github#18
+    uses: ductura/zajednicke-provjere/.github/workflows/secret-scan.yml@eb524c3446546441f8aa2b838c6c72b72aa0867d # main 2026-12-24
 
   # Off pull requests there is nothing to compare: skipped, and ci-ok allows that skip only there.
   dependency-review:
     if: ${{ github.event_name == 'pull_request' }}
-    uses: ductura/.github/.github/workflows/dependency-review.yml@6f392fc2c87b1473266378d94895f1273087297c # main after .github#18
+    uses: ductura/zajednicke-provjere/.github/workflows/dependency-review.yml@eb524c3446546441f8aa2b838c6c72b72aa0867d # main 2026-12-24
 
   # The one required status (DAN-885): green only when every job above
   # succeeded; failure, cancelled, skipped or a missing result fails it,
   # except dependency-review skipped off pull requests (ALLOW_SKIPPED, the
-  # rule of ci-ok.yml in ductura/.github). A plain job, so the check is named
+  # rule of ci-ok.yml in ductura/zajednicke-provjere). A plain job, so the check is named
   # exactly ci-ok.
   ci-ok:
     name: ci-ok
